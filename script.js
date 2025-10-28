@@ -750,22 +750,25 @@ function initDateTime() {
 // ============================================
 // KEYBOARD NAVIGATION
 // ============================================
-$(document).on('keydown', function(e) {
-  const $navLinks = $('#mainNav .nav-link');
-  const $focused = $(':focus');
-  const currentIndex = $navLinks.index($focused);
+document.addEventListener("DOMContentLoaded", () => {
+  const navItems = document.querySelectorAll("#mainNav .nav-link");
+  let currentIndex = 0;
   
-  if (currentIndex >= 0) {
-    if (e.key === 'ArrowRight') {
+  document.addEventListener("keydown", (e) => {
+    if (navItems.length === 0) return;
+    
+    if (e.key === "ArrowRight") {
       e.preventDefault();
-      const nextIndex = (currentIndex + 1) % $navLinks.length;
-      $navLinks.eq(nextIndex).focus();
-    } else if (e.key === 'ArrowLeft') {
+      currentIndex = (currentIndex + 1) % navItems.length;
+      navItems[currentIndex].focus();
+      playSound();
+    } else if (e.key === "ArrowLeft") {
       e.preventDefault();
-      const prevIndex = (currentIndex - 1 + $navLinks.length) % $navLinks.length;
-      $navLinks.eq(prevIndex).focus();
+      currentIndex = (currentIndex - 1 + navItems.length) % navItems.length;
+      navItems[currentIndex].focus();
+      playSound();
     }
-  }
+  });
 });
 
 console.log("🎮 GameWorld fully loaded with jQuery + Theme System!");
