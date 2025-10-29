@@ -1,8 +1,3 @@
-// ============================================
-// GAMEWORLD - ASSIGNMENT 7: jQuery Implementation
-// WITH FULL THEME & LANGUAGE SUPPORT
-// ============================================
-
 // TASK 0: jQuery Ready Function
 $(document).ready(function() {
   console.log("✅ jQuery is ready!");
